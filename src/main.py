@@ -9,7 +9,6 @@ from calculations import (
 from json_handler import save_results
 
 
-# Get positive number from user
 def get_positive_number(message):
 
     while True:
@@ -26,7 +25,6 @@ def get_positive_number(message):
             print("Invalid input. Please enter a number.")
 
 
-# Select electrical system
 def select_system():
 
     print("\nSelect electrical system:")
@@ -49,7 +47,6 @@ def select_system():
         print("Invalid choice. Try again.")
 
 
-# Get valid power factor
 def get_power_factor():
 
     while True:
@@ -63,16 +60,13 @@ def get_power_factor():
         print("Power factor must not exceed 1.")
 
 
-# Main program
 def main():
 
     print("Electrical Engineering Calculator")
     print("----------------------------------")
 
-    # Select electrical system
     system = select_system()
 
-    # Get input values
     power = get_positive_number("Enter power (W): ")
 
     voltage = get_positive_number("Enter voltage (V): ")
@@ -86,7 +80,6 @@ def main():
 
     area = get_positive_number("Enter cable area (mm2): ")
 
-    # Calculate current
     current = calculate_current(
         power,
         voltage,
@@ -94,7 +87,6 @@ def main():
         power_factor
     )
 
-    # Calculate voltage drop
     voltage_drop = calculate_voltage_drop(
         length,
         current,
@@ -103,16 +95,13 @@ def main():
         power_factor
     )
 
-    # Calculate voltage drop percentage
     drop_percentage = calculate_drop_percentage(
         voltage_drop,
         voltage
     )
 
-    # Check voltage drop
     status = check_voltage_drop(drop_percentage)
 
-    # Prepare results
     results = {
         "system": system,
         "power_W": power,
@@ -126,7 +115,6 @@ def main():
         "status": status
     }
 
-    # Display results
     print("\nCalculation Results")
     print("-------------------")
 
@@ -136,7 +124,6 @@ def main():
     print(f"Voltage Drop Percentage: {drop_percentage:.2f}%")
     print(f"Status: {status}")
 
-    # Save results
     save_results(results, "results.json")
 
     print("\nResults saved in results.json")
