@@ -1,9 +1,13 @@
 import json
+import os
 
 
-# Save calculation results in JSON file
 def save_results(data, filename):
 
-    with open(filename, "w", encoding="utf-8") as file:
+    file_path = os.path.join(
+        os.path.dirname(__file__),
+        filename
+    )
 
-        json.dump(  data, file, indent=4,ensure_ascii=False)
+    with open(file_path, "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=4, ensure_ascii=False)

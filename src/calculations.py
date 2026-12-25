@@ -1,55 +1,130 @@
-
 import math
+from dataclasses import dataclass
 
 
-# Electrical constants
-RESISTIVITY = 0.0175
-MAX_VOLTAGE_DROP_PERCENT = 5
+@dataclass
+class CableInput:
+    power: float
+    voltage: float
+    length: float
+    area: float
+    system: str
+    power_factor: float | None = None
 
 
-def calculate_current(power, voltage, system, power_factor=None):
+@dataclass
+class CableOutput:
+    current: float
+    voltage_drop: float
+    voltage_drop_percentage: float
+    is_acceptable: bool
 
-    if system == "DC":
-        current = power / voltage
 
-    elif system == "AC Single Phase":
-        current = power / (voltage * power_factor)
+class CableCalculator:
 
-    elif system == "AC Three Phase":
-        current = power / (
-            math.sqrt(3) * voltage * power_factor
+    RESISTIVITY = 0.0175
+    MAX_VOLTAGE_DROP_PERCENT = 5
+
+    def validate(self, data: CableInput) -> None:
+
+        errors = []
+
+        if not isinstance(data, CableInput):
+            raise ValueError("Input must be a CableInput object.")
+
+        numeric_values = {
+            "Power": data.power,
+            "Voltage": data.voltage,
+            "Length": data.length,
+            "Cable area": data.area
+        }
+
+        for name, value in numeric_values.items():
+
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                errors.append(f"{name} must be a number.")
+
+            elif not math.isfinite(value):
+                errors.append(f"{name} must be a finite number.")
+
+            elif value <= 0:
+                errors.append(f"{name} must be greater than zero.")
+
+        valid_systems = (
+            "DC",
+            "AC Single Phase",
+            "AC Three Phase"
         )
 
-    else:
-        raise ValueError("Invalid electrical system.")
+        if not isinstance(data.system, str) or data.system not in valid_systems:
+            errors.append("Invalid electrical system.")
 
-    return current
+        if data.system in ("AC Single Phase", "AC Three Phase"):
 
+            pf = data.power_factor
 
-def calculate_voltage_drop(length, current, area, system, power_factor=None):
+            if isinstance(pf, bool) or not isinstance(pf, (int, float)):
+                errors.append("Power factor must be a number.")
 
-    if system in ("DC", "AC Single Phase"):
+            elif not math.isfinite(pf):
+                errors.append("Power factor must be a finite number.")
 
-        drop = ( 2 * length * current * RESISTIVITY / area )
+            elif not 0 < pf <= 1:
+                errors.append(
+                    "Power factor must be greater than 0 and at most 1."
+                )
 
-    elif system == "AC Three Phase":
+        if errors:
+            raise ValueError("\n".join(errors))
 
-        drop = ( math.sqrt(3) * length * current * RESISTIVITY * power_factor / area )
+    def calculate(self, data: CableInput) -> CableOutput:
 
-    else:
-        raise ValueError("Invalid electrical system.")
+        self.validate(data)
 
-    return drop
+        if data.system == "DC":
 
+            current = data.power / data.voltage
 
-def calculate_drop_percentage(drop, voltage):
+            voltage_drop = (
+                2 * data.length * current * self.RESISTIVITY / data.area
+            )
 
-    return (drop / voltage) * 100
+        elif data.system == "AC Single Phase":
 
+            current = data.power / (
+                data.voltage * data.power_factor
+            )
 
-def check_voltage_drop(drop_percentage):
+            voltage_drop = (
+                2 * data.length * current * self.RESISTIVITY / data.area
+            )
 
-    if drop_percentage <= MAX_VOLTAGE_DROP_PERCENT:
-        return "ACCEPTABLE"
+        elif data.system == "AC Three Phase":
 
-    return "WARNING: Voltage drop exceeds 5%."
+            current = data.power / (
+                math.sqrt(3) * data.voltage * data.power_factor
+            )
+
+            voltage_drop = (
+                math.sqrt(3)
+                * data.length
+                * current
+                * self.RESISTIVITY
+                * data.power_factor
+                / data.area
+            )
+
+        voltage_drop_percentage = (
+            voltage_drop / data.voltage
+        ) * 100
+
+        is_acceptable = (
+            voltage_drop_percentage <= self.MAX_VOLTAGE_DROP_PERCENT
+        )
+
+        return CableOutput(
+            current=current,
+            voltage_drop=voltage_drop,
+            voltage_drop_percentage=voltage_drop_percentage,
+            is_acceptable=is_acceptable
+        )
