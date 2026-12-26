@@ -39,8 +39,25 @@ def test_ac_single_phase_calculation():
     result = calculator.calculate(data)
 
     assert result.current == pytest.approx(5.4347826)
-    assert result.voltage_drop == pytest.approx(0.9510869565)
+    assert result.voltage_drop == pytest.approx(0.7608695652)
 
+def test_ac_three_phase_calculation():
+
+    calculator = CableCalculator()
+
+    data = CableInput(
+        power=10000,
+        voltage=400,
+        length=30,
+        area=6,
+        system="AC Three Phase",
+        power_factor=0.8
+    )
+
+    result = calculator.calculate(data)
+
+    assert result.current == pytest.approx(18.0422)
+    assert result.voltage_drop == pytest.approx(2.1875)
 
 def test_zero_voltage():
 

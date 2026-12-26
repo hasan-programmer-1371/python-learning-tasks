@@ -96,7 +96,7 @@ class CableCalculator:
             )
 
             voltage_drop = (
-                2 * data.length * current * self.RESISTIVITY / data.area
+                    2 * data.length  * current  * self.RESISTIVITY  * data.power_factor  / data.area
             )
 
         elif data.system == "AC Three Phase":
