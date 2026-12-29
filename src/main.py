@@ -1,7 +1,7 @@
 from dataclasses import asdict
 
-from calculations import CableInput, CableCalculator
-from json_handler import save_results
+from src.calculations import CableInput, CableCalculator
+from src.json_handler import save_results
 
 
 def get_number(message):

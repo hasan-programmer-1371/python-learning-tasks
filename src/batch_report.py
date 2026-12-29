@@ -26,7 +26,16 @@ logging.basicConfig(
 def process_cables():
 
     df = pd.read_excel(INPUT_FILE)
+    required_columns = {"cable_name","power",
+"voltage",
+"length","area","system",
+"power_factor"}
+    missing_columns = required_columns - set(df.columns)
 
+    if missing_columns:
+
+        raise ValueError(f"Missing required columns: {sorted(missing_columns)}"
+)
     calculator = CableCalculator()
 
     results = []
@@ -85,7 +94,7 @@ def process_cables():
                 "voltage_drop": output.voltage_drop,
                 "voltage_drop_percentage": output.voltage_drop_percentage,
                 "is_acceptable": output.is_acceptable,
-                "status": "Accepted",
+                "status": "Accepted" if output.is_acceptable else "Over Limit",
                 "error": None
             })
 

@@ -2,3 +2,54 @@
 2026-12-26 13:11:54,286 - ERROR - Excel row 14 (Cable-013) rejected: Voltage must be a number.
 2026-12-26 13:11:54,287 - ERROR - Excel row 20 (Cable-019) rejected: Length must be greater than zero.
 2026-12-26 13:11:54,288 - ERROR - Excel row 25 (Cable-024) rejected: Cable area must be greater than zero.
+2026-12-29 12:21:26,919 - ERROR - Excel row 8 (Cable-007) rejected: Power must be a number.
+2026-12-29 12:21:26,920 - ERROR - Excel row 14 (Cable-013) rejected: Voltage must be a number.
+2026-12-29 12:21:26,921 - ERROR - Excel row 20 (Cable-019) rejected: Length must be greater than zero.
+2026-12-29 12:21:26,922 - ERROR - Excel row 25 (Cable-024) rejected: Cable area must be greater than zero.
+2026-12-29 12:37:31,231 - ERROR - Excel row 2 (Cable-001) rejected: 'power'
+2026-12-29 12:37:31,231 - ERROR - Excel row 3 (Cable-002) rejected: 'power'
+2026-12-29 12:37:31,232 - ERROR - Excel row 4 (Cable-003) rejected: 'power'
+2026-12-29 12:37:31,232 - ERROR - Excel row 5 (Cable-004) rejected: 'power'
+2026-12-29 12:37:31,232 - ERROR - Excel row 6 (Cable-005) rejected: 'power'
+2026-12-29 12:37:31,232 - ERROR - Excel row 7 (Cable-006) rejected: 'power'
+2026-12-29 12:37:31,232 - ERROR - Excel row 8 (Cable-007) rejected: 'power'
+2026-12-29 12:37:31,233 - ERROR - Excel row 9 (Cable-008) rejected: 'power'
+2026-12-29 12:37:31,233 - ERROR - Excel row 10 (Cable-009) rejected: 'power'
+2026-12-29 12:37:31,233 - ERROR - Excel row 11 (Cable-010) rejected: 'power'
+2026-12-29 12:37:31,233 - ERROR - Excel row 12 (Cable-011) rejected: 'power'
+2026-12-29 12:37:31,234 - ERROR - Excel row 13 (Cable-012) rejected: 'power'
+2026-12-29 12:37:31,234 - ERROR - Excel row 14 (Cable-013) rejected: 'power'
+2026-12-29 12:37:31,234 - ERROR - Excel row 15 (Cable-014) rejected: 'power'
+2026-12-29 12:37:31,234 - ERROR - Excel row 16 (Cable-015) rejected: 'power'
+2026-12-29 12:37:31,234 - ERROR - Excel row 17 (Cable-016) rejected: 'power'
+2026-12-29 12:37:31,235 - ERROR - Excel row 18 (Cable-017) rejected: 'power'
+2026-12-29 12:37:31,235 - ERROR - Excel row 19 (Cable-018) rejected: 'power'
+2026-12-29 12:37:31,235 - ERROR - Excel row 20 (Cable-019) rejected: 'power'
+2026-12-29 12:37:31,235 - ERROR - Excel row 21 (Cable-020) rejected: 'power'
+2026-12-29 12:37:31,236 - ERROR - Excel row 22 (Cable-021) rejected: 'power'
+2026-12-29 12:37:31,236 - ERROR - Excel row 23 (Cable-022) rejected: 'power'
+2026-12-29 12:37:31,236 - ERROR - Excel row 24 (Cable-023) rejected: 'power'
+2026-12-29 12:37:31,236 - ERROR - Excel row 25 (Cable-024) rejected: 'power'
+2026-12-29 12:37:31,236 - ERROR - Excel row 26 (Cable-025) rejected: 'power'
+2026-12-29 12:37:31,237 - ERROR - Excel row 27 (Cable-026) rejected: 'power'
+2026-12-29 12:37:31,237 - ERROR - Excel row 28 (Cable-027) rejected: 'power'
+2026-12-29 12:37:31,237 - ERROR - Excel row 29 (Cable-028) rejected: 'power'
+2026-12-29 12:37:31,237 - ERROR - Excel row 30 (Cable-029) rejected: 'power'
+2026-12-29 12:37:31,237 - ERROR - Excel row 31 (Cable-030) rejected: 'power'
+2026-12-29 12:37:31,238 - ERROR - Excel row 32 (Cable-031) rejected: 'power'
+2026-12-29 12:37:31,238 - ERROR - Excel row 33 (Cable-032) rejected: 'power'
+2026-12-29 12:37:31,238 - ERROR - Excel row 34 (Cable-033) rejected: 'power'
+2026-12-29 12:37:31,238 - ERROR - Excel row 35 (Cable-034) rejected: 'power'
+2026-12-29 12:37:31,238 - ERROR - Excel row 36 (Cable-035) rejected: 'power'
+2026-12-29 13:04:03,784 - ERROR - Excel row 8 (Cable-007) rejected: Power must be a number.
+2026-12-29 13:04:03,785 - ERROR - Excel row 14 (Cable-013) rejected: Voltage must be a number.
+2026-12-29 13:04:03,786 - ERROR - Excel row 20 (Cable-019) rejected: Length must be greater than zero.
+2026-12-29 13:04:03,787 - ERROR - Excel row 25 (Cable-024) rejected: Cable area must be greater than zero.
+2026-12-29 13:15:42,255 - ERROR - Excel row 8 (Cable-007) rejected: Power must be a number.
+2026-12-29 13:15:42,256 - ERROR - Excel row 14 (Cable-013) rejected: Voltage must be a number.
+2026-12-29 13:15:42,257 - ERROR - Excel row 20 (Cable-019) rejected: Length must be greater than zero.
+2026-12-29 13:15:42,257 - ERROR - Excel row 25 (Cable-024) rejected: Cable area must be greater than zero.
+2026-12-29 13:43:29,684 - ERROR - Excel row 8 (Cable-007) rejected: Power must be a number.
+2026-12-29 13:43:29,742 - ERROR - Excel row 14 (Cable-013) rejected: Voltage must be a number.
+2026-12-29 13:43:29,743 - ERROR - Excel row 20 (Cable-019) rejected: Length must be greater than zero.
+2026-12-29 13:43:29,744 - ERROR - Excel row 25 (Cable-024) rejected: Cable area must be greater than zero.

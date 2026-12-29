@@ -1,8 +1,10 @@
 {
-    "total_rows": 35,
-    "valid_cables": 31,
+    "total_rows": 36,
+    "valid_cables": 32,
     "rejected_cables": 4,
-    "total_power": 104400,
-    "average_voltage_drop_percentage": 0.7380886434552744,
-    "cables_over_voltage_drop_limit": []
+    "total_power": 109400,
+    "average_voltage_drop_percentage": 0.9338422926919725,
+    "cables_over_voltage_drop_limit": [
+        "Cable-036"
+    ]
 }
