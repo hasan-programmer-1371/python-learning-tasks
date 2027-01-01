@@ -5,7 +5,7 @@ import tracemalloc
 import argparse
 
 
-def generate_cables(count):
+def generate_cables_list(count):
     return [
         {
             "code": f"CABLE-{i}",
@@ -13,6 +13,14 @@ def generate_cables(count):
         }
         for i in range(count)
     ]
+
+
+def generate_cables_generator(count):
+    for i in range(count):
+        yield {
+            "code": f"CABLE-{i}",
+            "power": random.randint(100, 10000)
+        }
 
 
 def search_with_list(cables, search_codes):
@@ -28,7 +36,6 @@ def search_with_list(cables, search_codes):
 
 
 def search_with_dict(cables, search_codes):
-    # Dictionary comprehension for faster cable lookup
     cable_dict = {
         cable["code"]: cable["power"]
         for cable in cables
@@ -82,7 +89,7 @@ def sum_with_generator(cables):
 
 
 def benchmark_speed(cable_count, search_count):
-    cables = generate_cables(cable_count)
+    cables = generate_cables_list(cable_count)
 
     search_codes = random.sample(
         [cable["code"] for cable in cables],
@@ -119,16 +126,31 @@ def benchmark_speed(cable_count, search_count):
 
 
 def benchmark_memory(cable_count):
-    cables = generate_cables(cable_count)
+
+    # Create all cables as a List and calculate their total power
+
+    def run_list():
+        random.seed(42)
+
+        cables = generate_cables_list(cable_count)
+
+        return sum_with_list(cables)
+
+    # Generate cables one by one using yield and calculate total power
+
+    def run_generator():
+        random.seed(42)
+
+        cables = generate_cables_generator(cable_count)
+
+        return sum_with_generator(cables)
 
     print("\nMEMORY USAGE\n")
 
-    list_total, list_memory = measure_memory(
-        lambda: sum_with_list(cables)
-    )
+    list_total, list_memory = measure_memory(run_list)
 
     generator_total, generator_memory = measure_memory(
-        lambda: sum_with_generator(cables)
+        run_generator
     )
 
     assert list_total == generator_total
@@ -138,6 +160,12 @@ def benchmark_memory(cable_count):
     print(f"List peak memory: {list_memory:.6f} MB")
 
     print(f"Generator peak memory: {generator_memory:.6f} MB")
+
+    if generator_memory > 0:
+        print(
+            f"Memory improvement: "
+            f"{list_memory / generator_memory:.2f}x"
+        )
 
 
 def main():

@@ -98,7 +98,8 @@ def process_cables():
                 "error": None
             })
 
-        except Exception as error:
+
+        except (ValueError, TypeError) as error:
 
             rejected_count += 1
 
